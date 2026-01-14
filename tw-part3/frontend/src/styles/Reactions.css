@@ -1,0 +1,141 @@
+.reactions-container {
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+.reactions-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reaction-emojis {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.reaction-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background-color: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.reaction-button:hover {
+  background-color: #e8e8e8;
+  border-color: #ccc;
+  transform: scale(1.05);
+}
+
+.reaction-button.user-reacted {
+  background-color: #e3f2fd;
+  border-color: #2196f3;
+  font-weight: 600;
+}
+
+.reaction-button .emoji {
+  font-size: 16px;
+}
+
+.reaction-button .count {
+  font-size: 12px;
+  color: #666;
+}
+
+.reaction-button.user-reacted .count {
+  color: #2196f3;
+  font-weight: 600;
+}
+
+.add-reaction-btn {
+  padding: 4px 8px;
+  background-color: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  color: #666;
+}
+
+.add-reaction-btn:hover:not(:disabled) {
+  background-color: #efefef;
+  border-color: #bbb;
+}
+
+.add-reaction-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.emoji-picker {
+  position: absolute;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  margin-top: 8px;
+}
+
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.emoji-option {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ddd;
+  background-color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.emoji-option:hover:not(:disabled) {
+  background-color: #f5f5f5;
+  border-color: #999;
+  transform: scale(1.1);
+}
+
+.emoji-option.selected {
+  background-color: #e3f2fd;
+  border-color: #2196f3;
+  box-shadow: 0 0 0 2px #e3f2fd;
+}
+
+.emoji-option:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.close-picker {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid #ddd;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #666;
+  transition: all 0.2s ease;
+}
+
+.close-picker:hover {
+  background-color: #efefef;
+  border-color: #bbb;
+}

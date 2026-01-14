@@ -1,0 +1,21 @@
+# Dependinte
+node_modules/
+**/node_modules/
+
+# Build-uri de productie
+dist/
+build/
+
+# Fisiere de mediu (secrete)
+.env
+.env.local
+.env.*.local
+
+# Log-uri
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Sistem de operare
+.DS_Store
+Thumbs.db

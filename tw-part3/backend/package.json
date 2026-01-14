@@ -1,0 +1,24 @@
+{
+  "name": "eventhub",
+  "version": "1.0.0",
+  "description": "Event Management Platform - Conference Management System",
+  "main": "run.py",
+  "scripts": {
+    "start": "python run.py",
+    "dev": "python -m flask run",
+    "test": "pytest"
+  },
+  "keywords": [
+    "event",
+    "management",
+    "conference",
+    "registration",
+    "platform"
+  ],
+  "authors": [
+    "Andrei Vitan",
+    "Alina Rosoga",
+    "Albu Matei"
+  ],
+  "license": "MIT"
+}

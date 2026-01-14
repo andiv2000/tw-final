@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EventHub API Test</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        .result { margin-top: 20px; padding: 10px; border: 1px solid #ccc; background: #f9f9f9; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <h1>EventHub API Test</h1>
+    
+    <h2>Test Registration</h2>
+    <button onclick="testRegistration()">Register Test User</button>
+    
+    <h2>Test Login</h2>
+    <button onclick="testLogin()">Login Test User</button>
+    
+    <div id="result" class="result" style="display:none;"></div>
+    
+    <script>
+        async function testRegistration() {
+            const resultDiv = document.getElementById('result');
+            try {
+                const response = await fetch('http://localhost:5000/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        full_name: 'Test User ' + Date.now(),
+                        email: 'test' + Date.now() + '@example.com',
+                        password: 'password123'
+                    })
+                });
+                
+                const data = await response.json();
+                if (response.ok) {
+                    resultDiv.innerHTML = '<p class="success">✓ Registration successful!</p><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                    localStorage.setItem('access_token', data.access_token);
+                } else {
+                    resultDiv.innerHTML = '<p class="error">✗ Registration failed: ' + data.error + '</p>';
+                }
+                resultDiv.style.display = 'block';
+            } catch (error) {
+                resultDiv.innerHTML = '<p class="error">✗ Error: ' + error.message + '</p>';
+                resultDiv.style.display = 'block';
+            }
+        }
+        
+        async function testLogin() {
+            const resultDiv = document.getElementById('result');
+            try {
+                const response = await fetch('http://localhost:5000/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: 'testuser2@example.com',
+                        password: 'password123'
+                    })
+                });
+                
+                const data = await response.json();
+                if (response.ok) {
+                    resultDiv.innerHTML = '<p class="success">✓ Login successful!</p><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                    localStorage.setItem('access_token', data.access_token);
+                } else {
+                    resultDiv.innerHTML = '<p class="error">✗ Login failed: ' + data.error + '</p>';
+                }
+                resultDiv.style.display = 'block';
+            } catch (error) {
+                resultDiv.innerHTML = '<p class="error">✗ Error: ' + error.message + '</p>';
+                resultDiv.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
